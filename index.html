@@ -1,0 +1,69 @@
+<% if (Context.data.json) { %>
+    <div>
+        <div>
+            <div class="list-status <%- Context.data.status%>">
+                <span title="<%- Context.data.date%>"> <%- Context.data.result%> </span>
+                <div class="btn-group">
+                    <app-download-docflow-list-report-button>
+                        <button onclick="<%= Scripts%>.downloadFile()" type="submit" elmabuttonstyle="icon" pc138="">
+                            <elma-icon _nghost-ng-c209055615="">download</elma-icon>
+                        </button>
+                    </app-download-docflow-list-report-button>
+                </div>
+            </div>
+            <div>
+                <ul class="itemscope">
+                    <% for (const item of Context.data.json) { %>
+                        <% if (item.name !== "separator") { %>
+                            <li class="itemscope__item">
+                                <div>
+                                    <div class="entry">
+                                        <div class="entry-content">
+                                            <div class="entry-users">
+                                                <div class="entry-user">
+                                                    <elma-icon 
+                                                        <% if (item.iconClass == 'status-approved') { %> style="color: var(--el-b-color-text-success);" <% } %>
+                                                        <% if (item.iconClass == 'denied') { %> style="color: var(--el-b-color-text-danger);" <% } %>
+                                                        class="entry-status <%- item.iconClass%>d" 
+                                                        _nghost-ng-c209055615="" pc141=""
+                                                    >
+                                                        <%- item.iconName%>
+                                                    </elma-icon>
+                                                    <div class="user-info" >
+                                                        <div class="user-card">
+                                                            <div class="user-card__info user-card__info-padding-sm">
+                                                                <div class="user-name-block">
+                                                                    <div>
+                                                                        <span class="user-name"><%- item.name%></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="entry-datetime">
+                                                <span class="entry-datetime-text"> <%- item.date%> </span>
+                                            </div>
+                                            <div class="entry-comment"> <%- item.comment%> </div>
+                                            <div class="entry-comment"> 
+                                                <% for (const file of item.filesData) { %>
+                                                    <a target="_blank" href="<%- file.link %>" class="custom-link"><%- file.name %></a>, 
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        <% } else { %>
+                            <div class="separator"></div>
+                        <% } %>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </div>
+<% } else { %>
+    <p>Нет листов согласования</p>
+<% } %>
+

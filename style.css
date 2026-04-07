@@ -1,0 +1,62 @@
+    .list-status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-block-end: var(--el-b-spacing-2x);
+        line-height: 1;
+    }
+
+    .list-status span {
+        padding-block: var(--el-b-spacing-2x);
+        padding-inline: var(--el-b-spacing-3x);
+        border-width: var(--el-b-border-width-s);
+        font: var(--el-b-text-caption);
+        border-style: solid;
+        text-transform: uppercase;
+        width: 140px;
+        text-align: center;
+    }
+
+    .btn-group {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+    }
+
+    .itemscope {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .user-name {
+        white-space: nowrap !important;
+        text-overflow: ellipsis !important;
+        overflow: hidden !important;
+        width: 100% !important;
+    }
+
+    .entry-user {
+        height: var(--el-b-size-6x);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: var(--el-b-size-2x);
+    }
+
+    .status-approved {
+        color: var(--el-b-color-text-success);
+        border-color: var(--el-b-color-text-success);
+    }
+
+    .status-rejected {
+        color: var(--el-b-color-text-danger);
+        border-color: var(--el-b-color-text-danger);
+    }
+
+    .separator {
+        height: 2px;
+        width: 100%;
+        background: #e5e5e5;
+    }
